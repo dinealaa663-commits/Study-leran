@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://esm.run; connect-src 'self' https://esm.run https://*.mlc.ai https://huggingface.co https://*.huggingface.co; frame-src https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+  >
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="مركز الدراسة الشخصي: مؤقت 20/10، أهداف يومية، بنك الأخطاء، إحصائيات ونقاط.">
+
+  <title>مركز الدراسة</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-main">
+      <h1>📚 مركز الدراسة ديالي</h1>
+      <p>نظام: فهم → ملاحظات → اختبار → أخطاء → مراجعة → إتقان</p>
+    </div>
+
+    <div class="header-stats">
+      <div class="mini-stat">
+        <span>🔥</span>
+        <strong id="studySessions">0</strong>
+        <small>حصص</small>
+      </div>
+
+      <div class="mini-stat">
+        <span>🏆</span>
+        <strong id="rewardPoints">0</strong>
+        <small>نقطة</small>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي">
+        🌙
+      </button>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- TIMER -->
+    <section class="card timer-card">
+      <h2>⏱️ جلسة التركيز</h2>
+
+      <div id="timerMode" class="timer-mode">
+        وقت الدراسة
+      </div>
+
+      <div id="timerDisplay" class="timer">
+        20:00
+      </div>
+
+      <div class="timer-controls">
+        <button id="startTimer" class="btn primary" type="button">▶ ابدأ</button>
+        <button id="pauseTimer" class="btn secondary" type="button">⏸ إيقاف</button>
+        <button id="resetTimer" class="btn danger" type="button">↺ إعادة</button>
+      </div>
+
+      <div class="timer-settings">
+        <label>
+          دراسة
+          <input type="number" id="studyMinutes" min="1" max="180" value="20">
+          دقيقة
+        </label>
+
+        <label>
+          راحة
+          <input type="number" id="breakMinutes" min="1" max="60" value="10">
+          دقيقة
+        </label>
+
+        <button id="saveTimerSettings" class="btn small" type="button">
+          حفظ الوقت
+        </button>
+      </div>
+
+      <p class="tip">
+        💡 وقت الراحة: تحركي، اشربي الماء، كولي، أو تمشي شوية.
+      </p>
+    </section>
+
+
+    <!-- DAILY GOALS -->
+    <section class="card">
+      <h2>🎯 أهداف اليوم</h2>
+
+      <div class="add-row">
+        <input type="text" id="goalInput" maxlength="120" placeholder="مثال: نكمل درس الوراثة">
+        <button id="addGoal" class="btn primary" type="button">إضافة</button>
+      </div>
+
+      <ul id="goalsList" class="clean-list"></ul>
+    </section>
+
+
+    <!-- SUBJECTS -->
+    <section class="card full-card">
+      <div class="section-title">
+        <h2>📚 المواد والدروس</h2>
+      </div>
+
+      <div class="add-row subject-form">
+        <input type="text" id="subjectInput" maxlength="60" placeholder="اسم المادة">
+        <input type="text" id="lessonInput" maxlength="100" placeholder="اسم الدرس">
+        <button id="addLesson" class="btn primary" type="button">إضافة الدرس</button>
+      </div>
+
+      <div id="lessonsList" class="lessons-grid"></div>
+    </section>
+
+
+    <!-- STUDY METHOD -->
+    <section class="card full-card">
+      <h2>🧠 مراحل الدراسة</h2>
+
+      <div class="study-flow">
+        <div class="flow-item">1️⃣ فهم الدرس</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">2️⃣ تدوين الملاحظات</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">3️⃣ اختبار تجريبي</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">4️⃣ تحليل الأخطاء</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">5️⃣ مراجعة النواقص</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item success-flow">🏆 إتقان</div>
+      </div>
+    </section>
+
+
+    <!-- ERROR BANK -->
+    <section class="card full-card">
+      <h2>❌ بنك الأخطاء</h2>
+
+      <div class="error-form">
+        <input type="text" id="errorSubject" maxlength="60" placeholder="المادة">
+        <textarea id="errorQuestion" maxlength="1000" placeholder="السؤال أو الخطأ الذي وقعت فيه"></textarea>
+        <textarea id="errorReason" maxlength="1000" placeholder="لماذا أخطأت؟ ماذا لم تفهمي؟"></textarea>
+        <textarea id="errorSolution" maxlength="1000" placeholder="الطريقة أو الجواب الصحيح"></textarea>
+        <button id="addError" class="btn danger" type="button">حفظ الخطأ</button>
+      </div>
+
+      <div id="errorsList" class="errors-list"></div>
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section class="card">
+      <h2>📊 التقدم</h2>
+
+      <div class="progress-circle">
+        <div class="circle-content">
+          <strong id="progressPercentage">0%</strong>
+          <span>إنجاز الدروس</span>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <p>الدروس: <strong id="completedLessons">0</strong> / <strong id="totalLessons">0</strong></p>
+        <p>الأخطاء المسجلة: <strong id="totalErrors">0</strong></p>
+      </div>
+    </section>
+
+
+    <!-- REWARDS -->
+    <section class="card">
+      <h2>🏆 المكافآت</h2>
+
+      <p class="reward-text">
+        بعد المجهود، تستحقي وقت الراحة والترفيه 🎮📱
+      </p>
+
+      <div class="reward-actions">
+        <button class="reward-btn" type="button" data-cost="5">☕ استراحة مميزة - 5 نقاط</button>
+        <button class="reward-btn" type="button" data-cost="15">🎮 وقت ترفيه - 15 نقطة</button>
+        <button class="reward-btn" type="button" data-cost="30">🎉 مكافأة كبيرة - 30 نقطة</button>
+      </div>
+    </section>
+
+
+    <!-- NOTES -->
+    <!-- AI STUDY ASSISTANT -->
+    <section class="card full-card ai-card" id="aiAssistant">
+      <div class="ai-heading">
+        <div>
+          <h2>🤖 مساعد الدراسة المحلي</h2>
+          <p class="ai-subtitle">ذكاء اصطناعي كيخدم فالمتصفح ديالك بلا مفتاح وبلا اشتراك.</p>
+        </div>
+        <span id="aiStatus" class="ai-status">مازال ما تشغّلش</span>
+      </div>
+
+      <div class="ai-notice">
+        <strong>مهم:</strong> أول مرة غادي يتحمّل موديل الذكاء الاصطناعي، وقد ياخذ وقت ومساحة كبيرة نسبياً. من بعد كيتخزن فالمتصفح وما كيتعاودش التحميل غالباً.
+      </div>
+
+      <div class="ai-actions">
+        <button id="aiStart" class="btn primary" type="button">⚡ شغّل المساعد</button>
+        <button id="aiClear" class="btn secondary" type="button">مسح المحادثة</button>
+      </div>
+
+      <div id="aiProgress" class="ai-progress" hidden>
+        <div class="ai-progress-track"><span id="aiProgressBar"></span></div>
+        <p id="aiProgressText">كنوجد المساعد...</p>
+      </div>
+
+      <div id="aiChat" class="ai-chat" aria-live="polite">
+        <div class="ai-message assistant-message">سلام! أنا مساعدك الدراسي. شغّليني ومن بعد سوليّني على أي درس، أو طلبي مني تلخيص، اختبار، أو خطة مراجعة.</div>
+      </div>
+
+      <form id="aiForm" class="ai-form">
+        <textarea id="aiInput" maxlength="3000" rows="3" placeholder="مثال: شرحي ليا درس الوراثة بطريقة بسيطة وصايبي ليا 5 أسئلة..." disabled></textarea>
+        <button id="aiSend" class="btn primary" type="submit" disabled>إرسال ⬅</button>
+      </form>
+    </section>
+
+    <!-- YOUTUBE STUDY LIBRARY -->
+    <section class="card full-card" id="youtubeSection">
+      <div class="section-title">
+        <div>
+          <h2>▶️ مكتبة دروس YouTube</h2>
+          <p class="section-subtitle">دخلي رابط درس وخليه مرتب داخل مركز الدراسة ديالك.</p>
+        </div>
+      </div>
+
+      <div class="add-row youtube-form">
+        <input id="youtubeTitle" type="text" maxlength="100" placeholder="عنوان الدرس، مثال: الوراثة - علوم الحياة والأرض">
+        <input id="youtubeUrl" type="url" maxlength="500" placeholder="رابط YouTube">
+        <button id="addYoutube" class="btn primary" type="button">إضافة الدرس</button>
+      </div>
+      <div id="youtubeList" class="youtube-grid"></div>
+    </section>
+
+    <!-- GRADE CALCULATOR -->
+    <section class="card" id="gradesSection">
+      <h2>📈 النقط والمعدل</h2>
+      <p class="section-subtitle">حساب محلي فقط، بلا ربط مباشر بحساب مسار.</p>
+      <div class="grade-form">
+        <input id="gradeSubject" type="text" maxlength="60" placeholder="المادة">
+        <input id="gradeValue" type="number" min="0" max="20" step="0.01" placeholder="النقطة / 20">
+        <input id="gradeCoefficient" type="number" min="1" max="20" step="1" value="1" placeholder="المعامل">
+        <button id="addGrade" class="btn primary" type="button">إضافة النقطة</button>
+      </div>
+      <div id="gradesList" class="grades-list"></div>
+      <div class="average-box">
+        <span>المعدل العام</span>
+        <strong id="gradeAverage">0.00 / 20</strong>
+      </div>
+    </section>
+
+    <!-- LOCAL NOTEBOOK -->
+    <section class="card" id="notebookSection">
+      <h2>📓 دفتر الدروس الذكي</h2>
+      <p class="section-subtitle">لصقي نص الدرس أو حمّلي ملف TXT/MD، والمساعد يقدر يلخصو ويصاوب عليه اختبار.</p>
+      <textarea id="notebookSource" maxlength="12000" placeholder="لصقي هنا محتوى الدرس..."></textarea>
+      <div class="notebook-actions">
+        <label class="file-label">
+          📂 تحميل ملف نصي
+          <input id="notebookFile" type="file" accept=".txt,.md,.csv,text/plain,text/markdown">
+        </label>
+        <button id="notebookSummarize" class="btn primary" type="button">🧠 لخص الدرس</button>
+        <button id="notebookQuiz" class="btn secondary" type="button">📝 صايب اختبار</button>
+      </div>
+      <p id="notebookStatus" class="notebook-status"></p>
+    </section>
+
+    <!-- NOTES -->
+    <section class="card full-card">
+      <h2>✍️ ملاحظاتي السريعة</h2>
+
+      <textarea id="quickNotes" maxlength="5000" placeholder="اكتبي هنا أي ملاحظات مهمة..."></textarea>
+
+      <button id="saveNotes" class="btn primary" type="button">💾 حفظ الملاحظات</button>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>💻 مركز الدراسة الشخصي | البيانات محفوظة محلياً على هذا المتصفح</p>
+  </footer>
+
+
+  <script src="app.js"></script>
+  <script type="module" src="ai.js"></script>
+</body>
+</html>
